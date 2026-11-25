@@ -7,6 +7,7 @@
 		<@tform name='fsearch' action='${url}jsp/admin/plugins/pagelinkservice/SearchPage.jsp'>
 		<@input type='hidden' value=plugin_name name='plugin_name' />
 		<@input type='hidden' name='input' value=.data_model.input! />	
+		<@input type='hidden' name='selected_text' value=selected_text! />
 		<@formGroup labelKey='#i18n{pagelinkservice.selector.searchTitle}' helpKey='#i18n{pagelinkservice.selector.searchHelp}' labelFor='page_name' rows=2>
 			<@inputGroup>
 				<@input name='page_name' id='page_name' placeHolder='#i18n{pagelinkservice.selector.searchPlaceholder}' />
@@ -49,7 +50,7 @@
 				<@boxHeader title='#i18n{pagelinkservice.selector.insertListTitle}' />
 				<@boxBody>
 				<@formGroup labelKey='#i18n{pagelinkservice.selector.linkName}' labelFor='name' rows=2>
-					<@input name='name' id='name' value='' />
+					<@input name='name' id='name' value=selected_text! />
 				</@formGroup>
 				<@formGroup labelKey='#i18n{pagelinkservice.selector.captionTitle}' labelFor='alt' rows=2>
 					<@input name='alt' id='alt' value='' maxlength=50 />
@@ -69,28 +70,10 @@
 	<@row>
 		<@columns class='d-flex justify-content-end'>
 			<@button type='submit' class='me-1' buttonIcon='check' title='#i18n{portal.util.labelValidate}' />
-			<@aButton href='jsp/admin/plugins/pagelinkservice/SearchPage.jsp?plugin_name=${plugin_name?url}&input=${(.data_model.input!)?url}' buttonIcon='x' color='light' title='#i18n{portal.util.labelCancel}' params={ 'data-lutece-action': 'back' } />
+			<@aButton href='jsp/admin/plugins/pagelinkservice/SearchPage.jsp?plugin_name=${plugin_name?url}&input=${(.data_model.input!)?url}&selected_text=${(selected_text!)?url}' buttonIcon='x' color='light' title='#i18n{portal.util.labelCancel}' params={ 'data-lutece-action': 'back' } />
 		</@columns>
 	</@row>
 	</@tform>
-	<script>
-	document.addEventListener( 'DOMContentLoaded', function(){
-		const serviceUrl  = new URL( window.location );
-		const serviceParams = new URLSearchParams( serviceUrl.search );
-		let textValue=''
-		// Display the key/value pairs
-		for ( const [key, value] of serviceParams.entries() ){
-			if ( key == 'selected_text' ){
-				textValue = value;
-			}
-		}
-		if( textValue != '' ){
-			const fieldName = document.getElementById('name')
-			fieldName.value = ''
-			fieldName.value = textValue
-		}
-	});
-	</script>
 <#else>
 	<@row>	
 		<@columns class='d-flex justify-content-center'>

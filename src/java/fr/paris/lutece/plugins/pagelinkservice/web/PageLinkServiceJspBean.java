@@ -88,6 +88,7 @@ public class PageLinkServiceJspBean extends InsertServiceJspBean implements Inse
     private static final String PARAMETER_TARGET = "target";
     private static final String PARAMETER_NAME = "name";
     private static final String PARAMETER_INPUT = "input";
+    private static final String PARAMETER_SELECTED_TEXT = "selected_text";
 
     private static final String MESSAGE_PAGE_NOT_FOUND = "pagelinkservice.message.error.pageNotFound";
 
@@ -98,6 +99,7 @@ public class PageLinkServiceJspBean extends InsertServiceJspBean implements Inse
     private static final String MARK_ALT = "alt";
     private static final String MARK_NAME = "name";
     private static final String MARK_INPUT = "input";
+    private static final String MARK_SELECTED_TEXT = "selected_text";
 
     private static final String TEMPLATE_SELECTOR_PAGE = "admin/plugins/pagelinkservice/pagelinkservice_selector.html";
     private static final String TEMPLATE_LINK = "admin/plugins/pagelinkservice/pagelinkservice_link.html";
@@ -124,6 +126,8 @@ public class PageLinkServiceJspBean extends InsertServiceJspBean implements Inse
         Map<String, Object> model = new HashMap<>( );
         model.put( MARK_PLUGIN_NAME, ( plugin == null ) ? StringUtils.EMPTY : plugin.getName( ) );
         model.put( MARK_INPUT, request.getParameter( PARAMETER_INPUT ) );
+        // the text selected in the editor: name of the link, sent again by the search form
+        model.put( MARK_SELECTED_TEXT, StringUtils.defaultString( request.getParameter( PARAMETER_SELECTED_TEXT ) ) );
         model.put( MARK_PAGES_LIST, listPagesAuthorized );
         model.put( MARK_URL, AppPathService.getBaseUrl( request ) );
         model.put( SecurityTokenHandler.MARK_CSRF_TOKEN, CDI.current( ).select( ISecurityTokenService.class ).get( )
